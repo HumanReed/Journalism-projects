@@ -3,60 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mihin Helsingissä valmistui eniten asuntoja vuosina 2010-2024?</title>
+  <title>Mihin Helsingissä valmistui eniten asuntoja vuosina 2010–2024?</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
   <style>
-    body {
-      margin: 0;
-      font: 1rem/1.6 system-ui, sans-serif;
-      color: #222;
-      background: #faf9f6;
-    }
-
-    main {
-      width: min(100% - 2rem, 52rem);
-      margin: 3rem auto;
-    }
-
-    .map-story {
-      display: grid;
-    }
-
-    .visual, .steps {
-      grid-area: 1 / 1;
-    }
-
+    body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; color: #222; background: #faf9f6; }
+    main { width: min(100% - 2rem, 52rem); margin: 3rem auto; }
+    .map-story { display: grid; }
+    .visual, .steps { grid-area: 1 / 1; }
     .visual {
       position: sticky;
       top: 1rem;
       align-self: start;
-      width: min(100%, 96svh);
+      width: min(100%, 96svh, calc(100svh - 2rem));
       aspect-ratio: 1;
       margin-inline: auto;
       isolation: isolate;
     }
-
-    #helsinki-map {
-      width: 100%;
-      height: 100%;
-      background: #fff;
-    }
-
-    .steps {
-      z-index: 1;
-      pointer-events: none;
-    }
-
+    #helsinki-map { width: 100%; height: 100%; background: #fff; }
+    #helsinki-map > img { width: 100%; height: 100%; object-fit: contain; }
+    .steps { z-index: 1; pointer-events: none; }
     .step {
       box-sizing: border-box;
       min-height: 95svh;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
+      display: grid;
+      align-items: end;
+      justify-items: center;
       padding-bottom: 12svh;
     }
-
     .card {
       width: min(100%, 30rem);
       box-sizing: border-box;
@@ -65,93 +38,77 @@
       box-shadow: 0 3px 16px #0002;
       pointer-events: auto;
     }
-
     .card > :first-child { margin-top: 0; }
     .card > :last-child { margin-bottom: 0; }
     .aerial {
-  --split: 50%;
-  position: absolute;
-  inset: 0;
-  z-index: 1000;
-  overflow: hidden;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 450ms ease;
-}
-
-.aerial.is-visible {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.aerial img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.aerial-before {
-  clip-path: inset(0 calc(100% - var(--split)) 0 0);
-}
-
-.aerial-divider {
-  position: absolute;
-  inset-block: 0;
-  left: var(--split);
-  width: 2px;
-  background: white;
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
-.aerial-year {
-  position: absolute;
-  top: 0.75rem;
-  padding: 0.15rem 0.45rem;
-  background: white;
-}
-
-.aerial-year-before { left: 0.75rem; }
-.aerial-year-after { right: 0.75rem; }
-
-#aerial-slider {
-  position: absolute;
-  top: 50%;
-  left: 10%;
-  width: 80%;
-  margin: 0;
-  transform: translateY(-50%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .aerial { transition: none; }
-}
+      --split: 50%;
+      position: absolute;
+      inset: 0;
+      z-index: 1000;
+      overflow: hidden;
+      background: #fff;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 450ms ease;
+    }
+    .aerial.is-visible { opacity: 1; pointer-events: auto; }
+    .aerial img { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .aerial-before { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+    .aerial-divider {
+      position: absolute;
+      inset-block: 0;
+      left: var(--split);
+      width: 2px;
+      background: white;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .aerial-year, .aerial-source {
+      position: absolute;
+      padding: .1rem .4rem;
+      background: white;
+      color: #222;
+      font-size: .75rem;
+    }
+    .aerial-year { top: .75rem; }
+    .aerial-year-before { left: .75rem; }
+    .aerial-year-after { right: .75rem; }
+    .aerial-source { right: 0; bottom: 0; }
+    #aerial-slider {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      margin: 0;
+      transform: translateY(-50%);
+    }
+    @media (max-width: 600px) {
+      .visual { width: min(100%, 65svh); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .aerial { transition: none; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>Mihin Helsingissä valmistui eniten asuntoja vuosina 2010-2024?</h1>
-
+    <h1>Mihin Helsingissä valmistui eniten asuntoja vuosina 2010–2024?</h1>
     <div class="map-story">
       <div class="visual">
         <div id="helsinki-map" aria-label="Kartta Helsinkiin valmistuneista asunnoista">
-          <a href="./helsinki-outline.png">Avaa kartta</a>
+          <img src="./Helsinki-asunnot-new.png" alt="Valmistuneet asunnot Helsingin 200 metrin ruuduissa">
         </div>
-          <div class="aerial" id="jatkasaari-aerial" inert>
-          <img src="./avoindata-Ortoilmakuva_2024_5cm_jätkäsaari.png" alt="Jätkäsaari ilmasta vuonna 2024">
-          <img class="aerial-before" src="./avoindata-Ortoilmakuva_2009_25cm_Jätkäsaari.png"
-               alt="Jätkäsaari ilmasta vuonna 2009">
-        
-          <span class="aerial-year aerial-year-before">2009</span>
-          <span class="aerial-year aerial-year-after">2024</span>
+        <div class="aerial" id="aerial-comparison" inert aria-hidden="true">
+          <img id="aerial-after" alt="">
+          <img id="aerial-before" class="aerial-before" alt="">
+          <span class="aerial-year aerial-year-before" aria-hidden="true">2009</span>
+          <span class="aerial-year aerial-year-after" aria-hidden="true">2024</span>
           <span class="aerial-divider" aria-hidden="true"></span>
-        
           <input id="aerial-slider" type="range" min="0" max="100" value="50"
-                 aria-label="Säädä vuoden 2009 ilmakuvan näkyvää osuutta">
+                 aria-label="Vuoden 2009 ilmakuvan näkyvä osuus">
+          <a class="aerial-source" href="https://hri.fi/data/fi/dataset/helsingin-ortoilmakuvat">Ilmakuvat © Helsingin kaupunki</a>
         </div>
       </div>
-
       <div class="steps">
         <section class="step">
           <div class="card">
@@ -159,39 +116,97 @@
               2010–2024. Kukin ruutu on 200 × 200 metriä.</p>
           </div>
         </section>
-
-        <section class="step" id="first-area">
-          <div class="card">
-            <h2>Jätkäsaari</h2>
-            <p>Tälle neliökilometrin alueelle valmistui 7618 asuntoa
-              vuosina 2010–2024.</p>
-          </div>
-        </section>
-        <section class="step" id="first-aerial-step">
-          <div class="card">
-            <h2>Jätkäsaari ilmasta</h2>
-            <p>Vedä liukusäädintä ja vertaa vuosien 2009 ja 2024 ilmakuvia.</p>
-          </div>
-        </section>
       </div>
     </div>
+    <section>
+      <h2>Miten alueet valittiin?</h2>
+      <p>200 metrin ruudukosta laskettiin asuntojen määrä jokaiselle viiden
+        kertaa viiden ruudun neliölle. Ensin valittiin neliö, jolle valmistui
+        eniten asuntoja. Sen jälkeen valittiin aina suurimman asuntomäärän
+        neliö, joka ei ollut päällekkäinen aiemmin valittujen kanssa.</p>
+    </section>
   </main>
-
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script>
-    const image = new Image();
-    const imageUrl = "./helsinki-outline.png";
+    const areas = [
+      {
+        name: "Jätkäsaari", count: 7618, bounds: [[219.5, 632.0], [293.8, 706.3]],
+        before: "avoindata-Ortoilmakuva_2009_25cm_Jätkäsaari.png",
+        after: "avoindata-Ortoilmakuva_2024_5cm_jätkäsaari.png"
+      },
+      {
+        name: "Kalasatama", count: 5412, bounds: [[479.7, 892.3], [553.0, 969.7]],
+        before: "avoindata-Ortoilmakuva_2009_25cm_Kalasatama.png",
+        after: "avoindata-Ortoilmakuva_2024_5cm_kalasatama.png"
+      },
+      {
+        name: "Postipuisto", count: 2695, bounds: [[769.0, 692.6], [846.4, 770.0]],
+        before: "avoindata-Ortoilmakuva_2009_25cm_Pasila.png",
+        after: "avoindata-Ortoilmakuva_2024_5cm_pasila.png"
+      },
+      {
+        name: "Vuosaari", count: 2566, bounds: [[630.4, 1641.9], [707.9, 1719.4]],
+        before: "avoindata-Ortoilmakuva_2009_25cm_vuosaari.png",
+        after: "avoindata-Ortoilmakuva_2024_5cm_vuosaari.png"
+      },
+      {
+        name: "Kruunuvuorenranta", count: 2444, bounds: [[324.9, 1108.2], [402.3, 1181.5]],
+        before: "avoindata-Ortoilmakuva_2009_25cm_laajasalo.png",
+        after: "avoindata-Ortoilmakuva_2024_5cm_laajasalo.png"
+      }
+    ];
 
-    // Replace null with the first square's two Leaflet coordinate pairs.
-    const firstAreaBounds = [[219.5, 632.0],[293.8, 706.3]];
+    const steps = document.querySelector(".steps");
+    const views = [{ card: steps.querySelector(".card"), area: null, aerial: false }];
 
-    image.onload = () => {
-      const overview = [[0, 0], [image.naturalHeight, image.naturalWidth]];
-      const container = document.getElementById("helsinki-map");
+    function addStep(area, heading, copy, aerial) {
+      const section = document.createElement("section");
+      section.className = "step";
+      const card = document.createElement("div");
+      card.className = "card";
+      const title = document.createElement("h2");
+      title.textContent = heading;
+      const paragraph = document.createElement("p");
+      paragraph.textContent = copy;
+      card.append(title, paragraph);
+      section.append(card);
+      steps.append(section);
+      views.push({ card, area, aerial });
+    }
+
+    for (const area of areas) {
+      const count = new Intl.NumberFormat("fi-FI", { minimumGroupingDigits: 1 })
+        .format(area.count).replace(/^(\d)(\d{3})$/, "$1\u00a0$2");
+      addStep(area, area.name,
+        `Tälle neliökilometrin alueelle valmistui ${count} asuntoa vuosina 2010–2024.`, false);
+      addStep(area, `${area.name} ilmasta`,
+        "Vedä liukusäädintä ja vertaa vuosien 2009 ja 2024 ilmakuvia.", true);
+    }
+
+    const container = document.getElementById("helsinki-map");
+    const overviewImage = container.querySelector("img");
+    const comparison = document.getElementById("aerial-comparison");
+    const before = document.getElementById("aerial-before");
+    const after = document.getElementById("aerial-after");
+    const slider = document.getElementById("aerial-slider");
+
+    function updateSplit() {
+      comparison.style.setProperty("--split", `${slider.value}%`);
+    }
+    slider.addEventListener("input", updateSplit);
+
+    async function startStory() {
+      try {
+        await overviewImage.decode();
+      } catch {
+        return;
+      }
+      if (!window.L) return;
+
+      const overview = [[0, 0], [overviewImage.naturalHeight, overviewImage.naturalWidth]];
+      const imageUrl = overviewImage.currentSrc;
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
       container.replaceChildren();
-
       const map = L.map(container, {
         crs: L.CRS.Simple,
         minZoom: -10,
@@ -205,78 +220,102 @@
         boxZoom: false,
         keyboard: false
       });
+      L.imageOverlay(imageUrl, overview, { interactive: false }).addTo(map);
+      map.fitBounds(overview, { animate: false });
 
-      L.imageOverlay(imageUrl, overview).addTo(map);
-      map.fitBounds(overview);
+      // Start loading both years while the reader is still on the map.
+      const aerialImages = new Map();
+      for (const area of areas) {
+        const images = [area.before, area.after].map(filename => {
+          const image = new Image();
+          image.src = "./" + encodeURIComponent(filename);
+          return image;
+        });
+        const ready = Promise.allSettled(images.map(image => image.decode()));
+        aerialImages.set(area, { images, ready });
+      }
 
-      // Temporary tool for reading the corners from the map.
-      map.on("click", ({ latlng }) => {
-        console.log(`[${latlng.lat.toFixed(1)}, ${latlng.lng.toFixed(1)}]`);
-      });
-
-      if (!firstAreaBounds) return;
-
-      gsap.registerPlugin(ScrollTrigger);
-      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-      const firstCard = document.querySelector("#first-area .card");
+      let activeIndex = -1;
       let currentBounds = overview;
+      let timer;
+      let frame;
 
-      function show(bounds) {
-        currentBounds = bounds;
+      function setComparisonVisible(visible) {
+        comparison.classList.toggle("is-visible", visible);
+        comparison.inert = !visible;
+        comparison.setAttribute("aria-hidden", String(!visible));
+      }
+
+      function moveMap(bounds, animate) {
         map.stop();
-        if (reducedMotion.matches) {
-          map.fitBounds(bounds, { animate: false });
-        } else {
+        currentBounds = bounds;
+        if (animate && !reducedMotion.matches) {
           map.flyToBounds(bounds, { duration: 1.25 });
+        } else {
+          map.fitBounds(bounds, { animate: false });
         }
       }
 
-      ScrollTrigger.create({
-        trigger: firstCard,
-        start: "top 85%",
-        endTrigger: "#first-area",
-        end: "bottom top",
-        onEnter: () => show(firstAreaBounds),
-        onLeaveBack: () => show(overview)
-      });
-      const aerial = document.getElementById("jatkasaari-aerial");
-const slider = document.getElementById("aerial-slider");
-const aerialCard = document.querySelector("#first-aerial-step .card");
+      async function showView(index, animate) {
+        const view = views[index];
+        const bounds = view.area?.bounds ?? overview;
+        const wasAerial = comparison.classList.contains("is-visible");
+        activeIndex = index;
+        clearTimeout(timer);
 
-slider.addEventListener("input", () => {
-  aerial.style.setProperty("--split", `${slider.value}%`);
-});
+        if (!view.aerial) {
+          setComparisonVisible(false);
+          if (animate && wasAerial && !reducedMotion.matches && currentBounds !== bounds) {
+            timer = setTimeout(() => moveMap(bounds, true), 450);
+          } else {
+            moveMap(bounds, animate && currentBounds !== bounds);
+          }
+          return;
+        }
 
-function setAerialVisible(visible) {
-  if (visible) {
-    // Finish framing Jätkäsaari if the reader scrolled past the zoom quickly.
-    map.stop();
-    map.fitBounds(firstAreaBounds, { animate: false });
-  }
+        setComparisonVisible(false);
+        moveMap(bounds, false);
+        const { ready, images } = aerialImages.get(view.area);
+        const results = await ready;
+        if (activeIndex !== index || results.some(result => result.status === "rejected")) return;
 
-  aerial.classList.toggle("is-visible", visible);
-  aerial.inert = !visible;
-}
-
-ScrollTrigger.create({
-  trigger: aerialCard,
-  start: "top 85%",
-  onEnter: () => setAerialVisible(true),
-  onLeaveBack: () => setAerialVisible(false)
-});
-      if (firstCard.getBoundingClientRect().top <= innerHeight * 0.85) {
-        currentBounds = firstAreaBounds;
-        map.fitBounds(currentBounds, { animate: false });
+        before.src = images[0].src;
+        after.src = images[1].src;
+        before.alt = `${view.area.name} ilmasta vuonna 2009`;
+        after.alt = `${view.area.name} ilmasta vuonna 2024`;
+        slider.value = "50";
+        updateSplit();
+        setComparisonVisible(true);
       }
 
+      // Resolve the active card from scroll position in either direction.
+      function updateView(animate = true) {
+        const triggerLine = innerHeight * 0.85;
+        let index = 0;
+        for (let i = 1; i < views.length; i++) {
+          if (views[i].card.getBoundingClientRect().top > triggerLine) break;
+          index = i;
+        }
+        if (index !== activeIndex) showView(index, animate);
+      }
+
+      function scheduleUpdate() {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => updateView());
+      }
+
+      updateView(false);
+      addEventListener("scroll", scheduleUpdate, { passive: true });
       new ResizeObserver(() => {
         map.stop();
         map.invalidateSize({ pan: false });
         map.fitBounds(currentBounds, { animate: false });
+        scheduleUpdate();
       }).observe(container);
-    };
+    }
 
-    image.src = imageUrl;
+    startStory();
   </script>
 </body>
 </html>
+
