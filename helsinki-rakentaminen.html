@@ -68,6 +68,65 @@
 
     .card > :first-child { margin-top: 0; }
     .card > :last-child { margin-bottom: 0; }
+    .aerial {
+  --split: 50%;
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 450ms ease;
+}
+
+.aerial.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.aerial img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.aerial-before {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.aerial-divider {
+  position: absolute;
+  inset-block: 0;
+  left: var(--split);
+  width: 2px;
+  background: white;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.aerial-year {
+  position: absolute;
+  top: 0.75rem;
+  padding: 0.15rem 0.45rem;
+  background: white;
+}
+
+.aerial-year-before { left: 0.75rem; }
+.aerial-year-after { right: 0.75rem; }
+
+#aerial-slider {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  width: 80%;
+  margin: 0;
+  transform: translateY(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aerial { transition: none; }
+}
   </style>
 </head>
 <body>
@@ -78,6 +137,18 @@
       <div class="visual">
         <div id="helsinki-map" aria-label="Kartta Helsinkiin valmistuneista asunnoista">
           <a href="./Helsinki-asunnot-new.png">Avaa kartta</a>
+        </div>
+          <div class="aerial" id="jatkasaari-aerial" inert>
+          <img src="./avoindata-Ortoilmakuva_2024_5cm_jätkäsaari.png" alt="Jätkäsaari ilmasta vuonna 2024">
+          <img class="aerial-before" src="./avoindata-Ortoilmakuva_2009_25cm_Jätkäsaari.png"
+               alt="Jätkäsaari ilmasta vuonna 2009">
+        
+          <span class="aerial-year aerial-year-before">2009</span>
+          <span class="aerial-year aerial-year-after">2024</span>
+          <span class="aerial-divider" aria-hidden="true"></span>
+        
+          <input id="aerial-slider" type="range" min="0" max="100" value="50"
+                 aria-label="Säädä vuoden 2009 ilmakuvan näkyvää osuutta">
         </div>
       </div>
 
@@ -94,6 +165,12 @@
             <h2>Jätkäsaari</h2>
             <p>Tälle neliökilometrin alueelle valmistui 7618 asuntoa
               vuosina 2010–2024.</p>
+          </div>
+        </section>
+        <section class="step" id="first-aerial-step">
+          <div class="card">
+            <h2>Jätkäsaari ilmasta</h2>
+            <p>Vedä liukusäädintä ja vertaa vuosien 2009 ja 2024 ilmakuvia.</p>
           </div>
         </section>
       </div>
