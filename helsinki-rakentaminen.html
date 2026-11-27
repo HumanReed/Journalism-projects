@@ -239,7 +239,31 @@
         onEnter: () => show(firstAreaBounds),
         onLeaveBack: () => show(overview)
       });
+      const aerial = document.getElementById("jatkasaari-aerial");
+const slider = document.getElementById("aerial-slider");
+const aerialCard = document.querySelector("#first-aerial-step .card");
 
+slider.addEventListener("input", () => {
+  aerial.style.setProperty("--split", `${slider.value}%`);
+});
+
+function setAerialVisible(visible) {
+  if (visible) {
+    // Finish framing Jätkäsaari if the reader scrolled past the zoom quickly.
+    map.stop();
+    map.fitBounds(firstAreaBounds, { animate: false });
+  }
+
+  aerial.classList.toggle("is-visible", visible);
+  aerial.inert = !visible;
+}
+
+ScrollTrigger.create({
+  trigger: aerialCard,
+  start: "top 85%",
+  onEnter: () => setAerialVisible(true),
+  onLeaveBack: () => setAerialVisible(false)
+});
       if (firstCard.getBoundingClientRect().top <= innerHeight * 0.85) {
         currentBounds = firstAreaBounds;
         map.fitBounds(currentBounds, { animate: false });
