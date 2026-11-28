@@ -3,7 +3,7 @@
 // 1. SETTINGS
 // --------------------------------------------------
 
-const DATA_FOLDER = "./party_data/";
+const DATA_FOLDER = "./";
 const RESULTS_PER_PAGE = 10;
 const PREVIEW_WORDS = 50;
 
