@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Eduskunnan puheenvuorohaku</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="search.js" defer></script>
+</head>
+
+<body>
+
+<main class="container">
+
+    <header class="introduction">
+
+        <p class="eyebrow">EDUSKUNTA 2023–2026</p>
+
+        <h1>Eduskunnan puheenvuorohaku</h1>
+
+        <p>
+            Mitä teemoja eduskunnassa käsitellään ja mitä
+            eri eduskuntaryhmien edustajat niistä sanovat?
+        </p>
+
+        <p>
+            Hakukoneella voit tarkastella eduskunnassa
+            20.6.2023–9.6.2026 pidettyjä puheenvuoroja
+            eduskuntaryhmän ja teeman perusteella.
+            Aineisto sisältää yhteensä 36 195 puheenvuoroa.
+        </p>
+
+        <p class="methodology">
+            Puheenvuorot on luokiteltu automaattisesti
+            avainsanojen perusteella enintään kolmeen teemaan.
+            Luokittelemattomat puheenvuorot eivät täyttäneet
+            minkään teeman luokittelukriteerejä.
+        </p>
+
+    </header>
+
+    <!-- SEARCH CONTROLS -->
+
+    <section class="search-panel">
+
+        <form id="search-form">
+
+            <div class="search-fields">
+
+                <div class="field">
+                    <label for="party-select">
+                        Eduskuntaryhmä
+                    </label>
+
+                    <select id="party-select" required>
+                        <option value="">
+                            Valitse eduskuntaryhmä
+                        </option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="theme-select">
+                        Teema
+                    </label>
+
+                    <select id="theme-select" required>
+                        <option value="">
+                            Valitse teema
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button id="search-button" type="submit" disabled>
+                Hae puheenvuoroja
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- LOADING STATUS AND ERRORS -->
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <!-- SEARCH RESULTS -->
+
+    <section id="results-section" hidden>
+
+        <h2>Hakutulokset</h2>
+
+        <p id="search-description"></p>
+        <p id="result-count"></p>
+        <p id="result-range"></p>
+
+        <div id="results"></div>
+
+        <!-- PAGINATION -->
+
+        <nav id="pagination" aria-label="Hakutulosten sivut">
+
+            <button id="previous-page" type="button">
+                ← Edellinen
+            </button>
+
+            <span id="page-info"></span>
+
+            <button id="next-page" type="button">
+                Seuraava →
+            </button>
+
+        </nav>
+
+    </section>
+
+    <footer>
+        <p>
+            Aineisto: Eduskunnan avoin data.
+        </p>
+    </footer>
+
+</main>
+
+</body>
+</html>
