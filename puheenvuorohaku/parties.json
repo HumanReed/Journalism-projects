@@ -1,0 +1,86 @@
+[
+  {
+    "code": "vornanen",
+    "name": "Eduskuntaryhmä Timo Vornanen",
+    "file": "vornanen.json",
+    "speech_count": 44,
+    "unclassified_count": 1
+  },
+  {
+    "code": "sitoutumaton",
+    "name": "Eduskuntaryhmään kuulumaton",
+    "file": "sitoutumaton.json",
+    "speech_count": 55,
+    "unclassified_count": 4
+  },
+  {
+    "code": "unknown",
+    "name": "Ei eduskuntaryhmätietoa",
+    "file": "unknown.json",
+    "speech_count": 20,
+    "unclassified_count": 1
+  },
+  {
+    "code": "kesk",
+    "name": "Keskusta",
+    "file": "kesk.json",
+    "speech_count": 4665,
+    "unclassified_count": 319
+  },
+  {
+    "code": "kok",
+    "name": "Kokoomus",
+    "file": "kok.json",
+    "speech_count": 7325,
+    "unclassified_count": 431
+  },
+  {
+    "code": "kd",
+    "name": "Kristillisdemokraatit",
+    "file": "kd.json",
+    "speech_count": 653,
+    "unclassified_count": 41
+  },
+  {
+    "code": "liik",
+    "name": "Liike Nyt",
+    "file": "liik.json",
+    "speech_count": 162,
+    "unclassified_count": 9
+  },
+  {
+    "code": "ps",
+    "name": "Perussuomalaiset",
+    "file": "ps.json",
+    "speech_count": 7919,
+    "unclassified_count": 527
+  },
+  {
+    "code": "rkp",
+    "name": "RKP",
+    "file": "rkp.json",
+    "speech_count": 988,
+    "unclassified_count": 130
+  },
+  {
+    "code": "sdp",
+    "name": "SDP",
+    "file": "sdp.json",
+    "speech_count": 9376,
+    "unclassified_count": 524
+  },
+  {
+    "code": "vas",
+    "name": "Vasemmistoliitto",
+    "file": "vas.json",
+    "speech_count": 2401,
+    "unclassified_count": 127
+  },
+  {
+    "code": "vihr",
+    "name": "Vihreät",
+    "file": "vihr.json",
+    "speech_count": 2587,
+    "unclassified_count": 117
+  }
+]
