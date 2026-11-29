@@ -50,6 +50,12 @@ h1 {
     line-height: 1.15;
     margin: 16px 0 24px;
 }
+.byline {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: -8px;
+    margin-bottom: 24px;
+}
 
 .introduction p {
     max-width: 760px;
